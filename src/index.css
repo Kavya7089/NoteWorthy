@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-900 text-gray-100 antialiased selection:bg-purple-500/30;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 20%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+}
+
+.glass-input {
+  @apply bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/50 transition-all;
+}
+
+/* Custom Highlights */
+.highlight-pink {
+  @apply bg-pink-500/30 text-pink-200 rounded px-0.5;
+}
+
+.highlight-cyan {
+  @apply bg-cyan-500/30 text-cyan-200 rounded px-0.5;
+}
+
+.highlight-lime {
+  @apply bg-lime-500/30 text-lime-200 rounded px-0.5;
+}
+
+[contenteditable]:empty:before {
+  content: attr(placeholder);
+  @apply text-gray-500 cursor-text;
+  display: block;
+  /* For Firefox */
+}
